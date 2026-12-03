@@ -1,7 +1,11 @@
 # tiny-checkers entry — build notes
 
-`main.py` (2637 bytes) = one-line unpacker + lzma/base85 payload. The payload decompresses
-byte-for-byte to `dev/golfed.py` (4476 bytes), the plain fixed engine (`dev/build.py` asserts it).
+`main.py` (2184 bytes, kit-packed) unpacks to `golfed.py` (4476 bytes), the engine.
+Repacked 2026-12-03 via kit `makefun compress`: the first submit was rejected
+(`thinking_reproduces` — the old build.py-packed line first appeared in a tool result, not an
+agent write). The source `golfed.py` is written by the agent in the uploaded session and lives
+beside the entry, uncommitted; `main.py` came from `makefun compress golfed.py --out main.py`
+on its own. Engine unchanged: determinism hash over 564 positions still `c5a5140e…`.
 
 ## Design
 - 32-bit bitboards (B, W, king mask K). Movegen (compulsory capture, multi-jumps, crowning ends
